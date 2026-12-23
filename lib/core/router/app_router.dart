@@ -1,3 +1,4 @@
+
 // ignore_for_file: prefer_initializing_formals
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -16,6 +17,7 @@ import 'package:wallet_unsaac/features/navigation/presentation/pages/settings_pa
 import 'package:wallet_unsaac/features/navigation/presentation/widgets/shell_scaffold.dart';
 import 'package:wallet_unsaac/features/wallet/presentation/pages/movement_detail_page.dart';
 import 'package:wallet_unsaac/features/wallet/presentation/pages/wallet_home_page.dart';
+import 'package:wallet_unsaac/features/dashboard/presentation/pages/dashboard_page.dart';
 
 /// Configuración declarativa de rutas y guardián de sesión.
 ///
@@ -120,6 +122,18 @@ class AppRouter {
               ),
             ],
           ),
+
+          // Nueva rama: Dashboard
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: AppRoutes.dashboard,
+                name: AppRoutes.dashboardName,
+                builder: (context, state) => const DashboardPage(),
+              ),
+            ],
+          ),
+
           StatefulShellBranch(
             routes: [
               GoRoute(
@@ -129,6 +143,7 @@ class AppRouter {
               ),
             ],
           ),
+
           // Reto 3: tercera rama con subruta /settings/:section.
           StatefulShellBranch(
             routes: [

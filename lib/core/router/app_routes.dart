@@ -10,7 +10,9 @@ abstract final class AppRoutes {
   static const String profile = '/profile';
   static const String movementDetail = '/movement/:id';
   static const String settings = '/settings';
-
+  static const dashboard = '/dashboard';
+  
+  static const dashboardName = 'dashboard';
   static const String splashName = 'splash';
   static const String loginName = 'login';
   static const String registerName = 'register';
