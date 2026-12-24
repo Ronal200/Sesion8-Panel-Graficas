@@ -8,6 +8,8 @@ import 'package:wallet_unsaac/features/wallet/domain/entities/wallet_summary.dar
 import 'package:wallet_unsaac/features/wallet/presentation/blocs/movements/movements_bloc.dart';
 import 'package:wallet_unsaac/features/wallet/presentation/blocs/movements/movements_event.dart';
 import 'package:wallet_unsaac/features/wallet/presentation/blocs/movements/movements_state.dart';
+import 'package:wallet_unsaac/features/dashboard/domain/entities/dashboard_extras.dart';
+import 'package:wallet_unsaac/features/dashboard/presentation/widgets/dashboard_extras_widgets.dart';
 
 /// Panel con indicadores, gráfico circular por categoría y barras por mes.
 class DashboardPage extends StatefulWidget {
@@ -218,6 +220,24 @@ class _DashboardView extends StatelessWidget {
         _CategoryChart(data: data),
         const SizedBox(height: 16),
         _MonthlyChart(data: data),
+        const SizedBox(height: 16),
+        BalanceLineCard(
+          points: DashboardExtras.cumulativeBalance(
+            summary.movements,
+            type: filter.type,
+            from: filter.from,
+            to: filter.to,
+          ),
+        ),
+        const SizedBox(height: 16),
+        ExpenseComparisonCard(
+          comparison: DashboardExtras.compareExpenses(
+            summary.movements,
+            DateTime.now(),
+          ),
+        ),
+        const SizedBox(height: 16),
+        ExportCsvButton(totals: data.byCategory),
       ],
     );
   }
