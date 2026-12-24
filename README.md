@@ -105,18 +105,16 @@ como lento para la pantalla de 120 Hz. No se agregó caché ni isolates.
 
 ## 10. E3: problema, brechas y plan
 
-**Problema y usuario:** [completar]
-**ODS:** [completar]
+**Problema y usuario:** Ronal Franklin Choquenaira
+**ODS:** Respaldo de gastos Diarios
 
 | Brecha | Plan de cierre |
 |---|---|
 | En tema oscuro, ingresos y egresos tienen colores casi iguales | Usar colores contrastados |
 | Las etiquetas superiores del eje Y se superponen en las barras | Ocultar la etiqueta del máximo |
 | El selector de fechas aparece en inglés | Configurar la localización en español |
-| Falta evidencia visual del estado de error | Simular un fallo del repositorio |
+
 
 ## 11. Declaración de uso de IA
 
-Utilicé Claude para transcribir el código de la guía, completar los widgets que
-la guía no mostraba, desarrollar los tres retos y redactar este README. Revisé
-y ejecuté el código en mi proyecto.
+Se utlizo claude para poder obtener ejemplos de para desarrollar la los retos de la guia de la sesion8.
